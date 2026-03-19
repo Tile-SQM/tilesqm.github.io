@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tile Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tile Calculator</h1>
+            <p>Calculate the number of tiles and boxes needed for your project</p>
+        </header>
+
+        <main>
+            <form id="tileForm">
+                <div class="form-group">
+                    <label for="tileSelect">Choose Tile (from data)</label>
+                    <select id="tileSelect">
+                        <option value="">-- Select tile --</option>
+                        <option value="custom">Custom / Manual entry</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="inputMode">Calculation mode</label>
+                    <select id="inputMode">
+                        <option value="area">Area (SQM) required</option>
+                        <option value="tiles">Number of tiles required</option>
+                        <option value="skirting">Skirting (RM)</option>
+                    </select>
+                    <small class="help-text">Pick whether you'll enter square meters, count of tiles or running meters (skirting) below.</small>
+                </div>
+
+                <div class="form-group" id="group-area">
+                    <label for="totalArea">Total Area to Cover (Square Meters)</label>
+                    <input type="number" id="totalArea" placeholder="Enter total area" step="0.01">
+                </div>
+
+                <div class="form-group" id="group-tiles" style="display:none;">
+                    <label for="tilesCount">Number of Tiles Required</label>
+                    <input type="number" id="tilesCount" placeholder="Enter number of tiles" step="1" min="0">
+                    <small class="help-text">Total area will be calculated as tiles × sqm per tile (not per box).</small>
+                </div>
+
+                <div class="form-group" id="group-skirting" style="display:none;">
+                    <label for="skirtingLength">Skirting Length (Running Meters)</label>
+                    <input type="number" id="skirtingLength" placeholder="Enter required running meters" step="0.01" min="0">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group" id="group-tileLength">
+                        <label for="tileLength">Tile Length (m)</label>
+                        <input type="number" id="tileLength" placeholder="Length" step="0.01">
+                    </div>
+
+                    <div class="form-group" id="group-tileWidth">
+                        <label for="tileWidth">Tile Width (m)</label>
+                        <input type="number" id="tileWidth" placeholder="Width" step="0.01">
+                    </div>
+
+                    <div class="form-group" id="group-tilesPerBox">
+                        <label for="tilesPerBox">Tiles / Box</label>
+                        <input type="number" id="tilesPerBox" placeholder="Per box" step="1" value="1">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-calculate">Calculate</button>
+            </form>
+
+            <div id="results" class="results hidden">
+                <h2>Results</h2>
+
+                <div class="result-item">
+                    <span class="label">Tiles Required:</span>
+                    <span class="value" id="resultTilesNeeded">-</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="label">Boxes to Close:</span>
+                    <span class="value" id="resultBoxesClosed">-</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="label">Final Coverage (SQM):</span>
+                    <span class="value" id="resultClosedSqm">-</span>
+                </div>
+            </div>
+
+            <div id="results" class="results hidden">
+                <h2>Results</h2>
+
+                <div class="result-item">
+                    <span class="label">Tiles Required:</span>
+                    <span class="value" id="resultTilesNeeded">-</span>
+                </div>
+
+                <div class="result-item" id="resultPerTileItem" style="display:none;">
+                    <span class="label">Area per Tile:</span>
+                    <span class="value" id="resultSqmPerTile">-</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="label">Boxes to Close:</span>
+                    <span class="value" id="resultBoxesClosed">-</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="label">Final Coverage (SQM):</span>
+                    <span class="value" id="resultClosedSqm">-</span>
+                </div>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Tile Calculator | All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

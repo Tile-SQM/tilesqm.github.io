@@ -1,0 +1,280 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-start: #e1d7c6;
+    --bg-end: #c8b49b;
+    --header-start: #001f3f; /* navy blue */
+    --header-end: #003366; /* darker navy */
+    --accent: #a67c52; /* muted beige accent */
+    --muted: #f5f1ed;
+    --text: #001f3f;
+    --card-border: #ddd3c4;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    /* slightly darker warm gradient background */
+    background: linear-gradient(180deg, var(--bg-start), var(--bg-end));
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 550px;
+    width: 100%;
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(90deg, var(--header-start) 0%, var(--header-end) 100%);
+    color: white;
+    padding: 36px 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+header h1 { letter-spacing: -0.5px; }
+
+header p {
+    font-size: 1em;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+main {
+    padding: 40px 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+/* Responsive small grid for tile dimension inputs */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 680px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 0.95em;
+}
+
+.help-text {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.85em;
+    color: #555;
+}
+
+/* Style the select dropdown to match the new look */
+select, select#tileSelect {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    font-size: 1em;
+    background: white url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24'><path fill='%23333' d='M7 10l5 5 5-5z'/></svg>") no-repeat right 14px center;
+    background-size: 14px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    font-family: inherit;
+}
+
+/* Make options easier to read on long lists */
+select option {
+    padding: 8px 12px;
+}
+
+/* Tile filter removed — using plain select */
+
+/* Slightly larger labels and inputs for readability */
+input, select {
+    font-size: 1rem;
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--header-start);
+    box-shadow: 0 6px 18px rgba(14, 165, 163, 0.08);
+}
+
+input::placeholder {
+    color: #bbb;
+}
+
+.btn-calculate {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, var(--header-start) 0%, var(--header-end) 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.05em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 8px 22px rgba(0, 31, 63, 0.15);
+}
+
+.btn-calculate:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0,31,63,0.2);
+}
+
+.btn-calculate:active {
+    transform: translateY(0);
+}
+
+.results {
+    margin-top: 35px;
+    animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.results h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 10px;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.result-item:hover {
+    background: var(--muted);
+    border-left-color: var(--header-start);
+}
+
+.result-item.highlight {
+    background: linear-gradient(90deg, rgba(0,31,63,0.03) 0%, rgba(166,124,82,0.02) 100%);
+    border-left-color: var(--accent);
+    font-weight: 600;
+}
+
+.result-item .label {
+    color: #555;
+    font-weight: 600;
+}
+
+.result-item .value {
+    color: var(--header-start);
+    font-size: 1.2em;
+    font-weight: 700;
+    white-space: pre-wrap;
+}
+
+.error {
+    background: #fff3f2;
+    color: #9b2c2c;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 18px;
+    border-left: 4px solid #fca5a5;
+    display: none;
+}
+
+.error.show {
+    display: block;
+    animation: slideIn 0.3s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    background: #f5f5f5;
+    color: #666;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+    border-top: 1px solid #eee;
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 30px 20px;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    main {
+        padding: 25px 20px;
+    }
+
+    .result-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .result-item .value {
+        margin-top: 8px;
+    }
+}

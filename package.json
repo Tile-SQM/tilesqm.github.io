@@ -1,0 +1,24 @@
+{
+  "name": "tile-calculator",
+  "version": "1.0.0",
+  "description": "Simple tile calculator static site",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "npx http-server . -c-1",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "tile",
+    "calculator",
+    "static-site"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
